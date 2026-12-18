@@ -1,0 +1,11 @@
+{
+  "name": "ops-morning-dashboard",
+  "version": "1.0.0",
+  "description": "The page an operations lead opens first: 30 days of usage for 8 services, cleaned and summarised.",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js"
+  }
+}

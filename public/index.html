@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ops morning dashboard</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Ops morning dashboard</h1>
+      <p class="sub" id="range-label">Loading…</p>
+    </div>
+    <form id="filters" class="filters" autocomplete="off">
+      <label>Service
+        <select name="service" id="service"><option value="all">All services</option></select>
+      </label>
+      <label>From <input type="date" name="from" id="from"></label>
+      <label>To <input type="date" name="to" id="to"></label>
+      <label class="grow">Search <input type="search" name="q" id="q" placeholder="service or region"></label>
+      <button type="button" id="reset" class="ghost">Reset</button>
+    </form>
+  </header>
+
+  <main>
+    <p id="error" class="error" role="alert" hidden></p>
+
+    <section id="attention" class="attention" aria-live="polite"></section>
+
+    <section class="cards" aria-label="Headline numbers">
+      <article class="card" id="card-err"></article>
+      <article class="card" id="card-p95"></article>
+      <article class="card" id="card-cost"></article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2 id="chart-title">Daily error rate</h2>
+        <span class="muted small">hover a day for details</span>
+      </div>
+      <div id="chart" class="chart"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Services</h2>
+        <span class="muted small">click a row to focus on it · arrows compare the last 7 days with the 7 before</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Service</th><th>Region</th><th class="num">Requests</th><th class="num">Error rate</th><th class="num">p95</th><th class="num">Cost</th></tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <details class="panel quality">
+      <summary><h2>Data quality</h2> <span id="dq-count" class="muted small"></span></summary>
+      <ul id="dq"></ul>
+    </details>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
