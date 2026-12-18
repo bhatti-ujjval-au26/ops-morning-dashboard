@@ -2,6 +2,8 @@
 
 The page an operations lead opens first: 30 days of usage data for 8 services, cleaned, summarised, and with the one thing that needs attention at the top.
 
+**Live:** https://id8nxt-ops-dashboard-one.vercel.app
+
 ## Run it
 
 ```bash
